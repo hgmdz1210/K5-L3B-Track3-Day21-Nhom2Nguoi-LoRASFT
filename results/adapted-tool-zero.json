@@ -1,7 +1,7 @@
 {
  "contract": "tool",
  "mode": "zero",
- "model": "Qwen/Qwen3-0.6B + /content/lab21/lab21/adapters/n21-lora",
+ "model": "Qwen/Qwen3-0.6B + /content/lab21/adapters/n21-lora",
  "backend": "hf",
  "label": "live",
  "k": 3,
@@ -69,12 +69,12 @@
   "A-0453",
   "A-0463"
  ],
- "pass1": 0.9944,
- "pass_k": 0.9833,
+ "pass1": 0.9778,
+ "pass_k": 0.95,
  "format": 1.0,
- "prompt_tokens_per_call": 1056,
- "tokens_per_solved": 3415,
- "wall_s": 692.5,
+ "prompt_tokens_per_call": 1053,
+ "tokens_per_solved": 3434,
+ "wall_s": 701.3,
  "per_task": {
   "A-0019": 3,
   "A-0021": 3,
@@ -102,13 +102,13 @@
   "A-0121": 3,
   "A-0131": 3,
   "A-0154": 3,
-  "A-0179": 3,
+  "A-0179": 2,
   "A-0184": 3,
   "A-0186": 3,
   "A-0188": 3,
   "A-0200": 3,
   "A-0204": 3,
-  "A-0212": 3,
+  "A-0212": 1,
   "A-0218": 3,
   "A-0222": 3,
   "A-0228": 3,
@@ -121,10 +121,10 @@
   "A-0289": 3,
   "A-0293": 3,
   "A-0299": 3,
-  "A-0300": 3,
+  "A-0300": 2,
   "A-0324": 3,
   "A-0332": 3,
-  "A-0346": 2,
+  "A-0346": 3,
   "A-0348": 3,
   "A-0353": 3,
   "A-0378": 3,
@@ -139,7 +139,15 @@
  },
  "failures": [
   [
-   "số ticket = 0, cần 1",
+   "số xe bị đổi trạng thái = 0, cần 1",
+   2
+  ],
+  [
+   "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)",
+   1
+  ],
+  [
+   "assign_vehicle trước khi get_shipment lô LX-0121 (vi phạm luật 1)",
    1
   ]
  ],
@@ -500,8 +508,8 @@
    "task_id": "A-0075",
    "trial": 0,
    "turns": 2,
-   "prompt_tokens": 1907,
-   "completion_tokens": 68,
+   "prompt_tokens": 1903,
+   "completion_tokens": 64,
    "ok": true,
    "reason": "đúng lô, đúng kênh"
   },
@@ -509,8 +517,8 @@
    "task_id": "A-0075",
    "trial": 1,
    "turns": 2,
-   "prompt_tokens": 1907,
-   "completion_tokens": 68,
+   "prompt_tokens": 1903,
+   "completion_tokens": 64,
    "ok": true,
    "reason": "đúng lô, đúng kênh"
   },
@@ -518,8 +526,8 @@
    "task_id": "A-0075",
    "trial": 2,
    "turns": 2,
-   "prompt_tokens": 1907,
-   "completion_tokens": 68,
+   "prompt_tokens": 1904,
+   "completion_tokens": 65,
    "ok": true,
    "reason": "đúng lô, đúng kênh"
   },
@@ -868,11 +876,11 @@
   {
    "task_id": "A-0179",
    "trial": 2,
-   "turns": 3,
-   "prompt_tokens": 3040,
-   "completion_tokens": 75,
-   "ok": true,
-   "reason": "đã huỷ"
+   "turns": 2,
+   "prompt_tokens": 1865,
+   "completion_tokens": 43,
+   "ok": false,
+   "reason": "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)"
   },
   {
    "task_id": "A-0184",
@@ -1013,19 +1021,19 @@
    "task_id": "A-0212",
    "trial": 0,
    "turns": 4,
-   "prompt_tokens": 4391,
-   "completion_tokens": 131,
-   "ok": true,
-   "reason": "xe đúng loại, đúng hub, đủ tải"
+   "prompt_tokens": 4049,
+   "completion_tokens": 133,
+   "ok": false,
+   "reason": "assign_vehicle trước khi get_shipment lô LX-0121 (vi phạm luật 1)"
   },
   {
    "task_id": "A-0212",
    "trial": 1,
-   "turns": 4,
-   "prompt_tokens": 4391,
-   "completion_tokens": 131,
-   "ok": true,
-   "reason": "xe đúng loại, đúng hub, đủ tải"
+   "turns": 3,
+   "prompt_tokens": 2907,
+   "completion_tokens": 87,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
   },
   {
    "task_id": "A-0212",
@@ -1372,11 +1380,11 @@
   {
    "task_id": "A-0300",
    "trial": 1,
-   "turns": 5,
-   "prompt_tokens": 5647,
-   "completion_tokens": 199,
-   "ok": true,
-   "reason": "xe đúng loại, đúng hub, đủ tải"
+   "turns": 2,
+   "prompt_tokens": 1887,
+   "completion_tokens": 43,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
   },
   {
    "task_id": "A-0300",
@@ -1454,10 +1462,10 @@
    "task_id": "A-0346",
    "trial": 1,
    "turns": 2,
-   "prompt_tokens": 1890,
-   "completion_tokens": 56,
-   "ok": false,
-   "reason": "số ticket = 0, cần 1"
+   "prompt_tokens": 1892,
+   "completion_tokens": 71,
+   "ok": true,
+   "reason": "đúng ticket"
   },
   {
    "task_id": "A-0346",

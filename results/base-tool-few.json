@@ -74,7 +74,7 @@
  "format": 1.0,
  "prompt_tokens_per_call": 1920,
  "tokens_per_solved": 13283,
- "wall_s": 549.6,
+ "wall_s": 564.3,
  "per_task": {
   "A-0019": 3,
   "A-0021": 3,
