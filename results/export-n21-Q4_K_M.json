@@ -39,19 +39,19 @@
   "A-0186",
   "A-0188"
  ],
- "pass1": 0.9778,
- "pass_k": 0.9333,
+ "pass1": 0.9444,
+ "pass_k": 0.8667,
  "format": 1.0,
- "prompt_tokens_per_call": 1032,
- "tokens_per_solved": 3039,
- "wall_s": 85.4,
+ "prompt_tokens_per_call": 1029,
+ "tokens_per_solved": 3097,
+ "wall_s": 86.3,
  "per_task": {
   "A-0019": 3,
   "A-0021": 3,
   "A-0022": 3,
   "A-0035": 3,
-  "A-0036": 3,
-  "A-0044": 3,
+  "A-0036": 2,
+  "A-0044": 2,
   "A-0049": 3,
   "A-0053": 3,
   "A-0056": 3,
@@ -64,7 +64,7 @@
   "A-0079": 3,
   "A-0080": 3,
   "A-0082": 3,
-  "A-0084": 2,
+  "A-0084": 1,
   "A-0087": 3,
   "A-0097": 3,
   "A-0111": 3,
@@ -74,17 +74,17 @@
   "A-0154": 3,
   "A-0179": 3,
   "A-0184": 3,
-  "A-0186": 3,
-  "A-0188": 2
+  "A-0186": 2,
+  "A-0188": 3
  },
  "failures": [
   [
    "sai loại xe: truck, cần van",
-   1
+   3
   ],
   [
    "số xe bị đổi trạng thái = 0, cần 1",
-   1
+   2
   ]
  ],
  "demo_task_ids": [],
@@ -209,11 +209,11 @@
   {
    "task_id": "A-0036",
    "trial": 1,
-   "turns": 5,
-   "prompt_tokens": 5587,
-   "completion_tokens": 198,
-   "ok": true,
-   "reason": "xe đúng loại, đúng hub, đủ tải"
+   "turns": 2,
+   "prompt_tokens": 1887,
+   "completion_tokens": 43,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
   },
   {
    "task_id": "A-0036",
@@ -236,11 +236,11 @@
   {
    "task_id": "A-0044",
    "trial": 1,
-   "turns": 4,
-   "prompt_tokens": 4376,
-   "completion_tokens": 128,
-   "ok": true,
-   "reason": "xe đúng loại, đúng hub, đủ tải"
+   "turns": 3,
+   "prompt_tokens": 2907,
+   "completion_tokens": 72,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
   },
   {
    "task_id": "A-0044",
@@ -453,8 +453,8 @@
    "task_id": "A-0075",
    "trial": 1,
    "turns": 2,
-   "prompt_tokens": 1907,
-   "completion_tokens": 68,
+   "prompt_tokens": 1903,
+   "completion_tokens": 64,
    "ok": true,
    "reason": "đúng lô, đúng kênh"
   },
@@ -462,8 +462,8 @@
    "task_id": "A-0075",
    "trial": 2,
    "turns": 2,
-   "prompt_tokens": 1907,
-   "completion_tokens": 68,
+   "prompt_tokens": 1903,
+   "completion_tokens": 64,
    "ok": true,
    "reason": "đúng lô, đúng kênh"
   },
@@ -588,8 +588,8 @@
    "task_id": "A-0084",
    "trial": 1,
    "turns": 5,
-   "prompt_tokens": 5638,
-   "completion_tokens": 197,
+   "prompt_tokens": 5640,
+   "completion_tokens": 199,
    "ok": true,
    "reason": "xe đúng loại, đúng hub, đủ tải"
   },
@@ -599,8 +599,8 @@
    "turns": 5,
    "prompt_tokens": 5638,
    "completion_tokens": 197,
-   "ok": true,
-   "reason": "xe đúng loại, đúng hub, đủ tải"
+   "ok": false,
+   "reason": "sai loại xe: truck, cần van"
   },
   {
    "task_id": "A-0087",
@@ -688,7 +688,7 @@
    "trial": 0,
    "turns": 2,
    "prompt_tokens": 1897,
-   "completion_tokens": 68,
+   "completion_tokens": 69,
    "ok": true,
    "reason": "đúng ticket"
   },
@@ -724,7 +724,7 @@
    "trial": 1,
    "turns": 2,
    "prompt_tokens": 1944,
-   "completion_tokens": 63,
+   "completion_tokens": 56,
    "ok": true,
    "reason": "trả lời đúng trạng thái, có căn cứ"
   },
@@ -849,10 +849,10 @@
    "task_id": "A-0186",
    "trial": 0,
    "turns": 5,
-   "prompt_tokens": 5745,
+   "prompt_tokens": 5667,
    "completion_tokens": 197,
-   "ok": true,
-   "reason": "xe đúng loại, đúng hub, đủ tải"
+   "ok": false,
+   "reason": "sai loại xe: truck, cần van"
   },
   {
    "task_id": "A-0186",
@@ -884,11 +884,11 @@
   {
    "task_id": "A-0188",
    "trial": 1,
-   "turns": 3,
-   "prompt_tokens": 3052,
-   "completion_tokens": 82,
-   "ok": false,
-   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+   "turns": 4,
+   "prompt_tokens": 4334,
+   "completion_tokens": 129,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
   },
   {
    "task_id": "A-0188",
