@@ -148,12 +148,12 @@ class Server:
         """The loader's 'offloaded N/M layers to GPU' line(s), if any."""
         txt = self.log_path.read_bytes().decode(errors="replace")
         lines = [ln.strip() for ln in txt.splitlines() if "offload" in ln.lower() or "using device" in ln.lower()]
-        return "\n".join(lines[-4:]) or "(no offload line in the log: serving on the CPU)"
+        return "\n".join(lines[-4:]) or "(no offload line found in out/llama-server.log; judge by speed and nvidia-smi)"
 
     def __enter__(self):
         # stderr goes to a file, not a pipe: an undrained pipe fills up and freezes the server mid-run
         self.log = open(self.log_path, "wb")
-        self.proc = subprocess.Popen(self.cmd, stdout=subprocess.DEVNULL, stderr=self.log, env=self.env)
+        self.proc = subprocess.Popen(self.cmd, stdout=self.log, stderr=self.log, env=self.env)
         for _ in range(240):
             if self.proc.poll() is not None:
                 tail = self.log_path.read_bytes().decode(errors="replace")[-800:]

@@ -1,0 +1,147 @@
+{
+ "config": {
+  "model_id": "Qwen/Qwen3-0.6B",
+  "contracts": [
+   "tool"
+  ],
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear",
+  "lr": 0.0002,
+  "epochs": 1.0,
+  "effective_batch": 8,
+  "batch_size": null,
+  "max_length": 1536,
+  "warmup_steps": 10,
+  "seed": 21,
+  "max_rows": null,
+  "out": "adapters/n21-lora",
+  "data": null,
+  "mask": "last"
+ },
+ "device": {
+  "device": "cuda",
+  "precision": "fp16",
+  "note": "Tesla T4: compute 7.x < 8.0 → fp16 (bf16 would be emulated)"
+ },
+ "dataset": {
+  "read": 1058,
+  "after_verdict_filter": 782,
+  "after_dedupe": 727,
+  "rows": 1040,
+  "tokens": 1118648,
+  "supervised_tokens": 34400,
+  "supervised_share": 0.0308
+ },
+ "trainable_params": 10092544,
+ "total_params": 606142464,
+ "steps": 130,
+ "wall_s": 693.1,
+ "loss_log": [
+  {
+   "step": 5,
+   "loss": 0.6452
+  },
+  {
+   "step": 10,
+   "loss": 0.3369
+  },
+  {
+   "step": 15,
+   "loss": 0.2042
+  },
+  {
+   "step": 20,
+   "loss": 0.0893
+  },
+  {
+   "step": 25,
+   "loss": 0.0505
+  },
+  {
+   "step": 30,
+   "loss": 0.0155
+  },
+  {
+   "step": 35,
+   "loss": 0.0105
+  },
+  {
+   "step": 40,
+   "loss": 0.0291
+  },
+  {
+   "step": 45,
+   "loss": 0.0163
+  },
+  {
+   "step": 50,
+   "loss": 0.0088
+  },
+  {
+   "step": 55,
+   "loss": 0.0127
+  },
+  {
+   "step": 60,
+   "loss": 0.005
+  },
+  {
+   "step": 65,
+   "loss": 0.0058
+  },
+  {
+   "step": 70,
+   "loss": 0.0021
+  },
+  {
+   "step": 75,
+   "loss": 0.0009
+  },
+  {
+   "step": 80,
+   "loss": 0.0197
+  },
+  {
+   "step": 85,
+   "loss": 0.0165
+  },
+  {
+   "step": 90,
+   "loss": 0.0186
+  },
+  {
+   "step": 95,
+   "loss": 0.0024
+  },
+  {
+   "step": 100,
+   "loss": 0.0011
+  },
+  {
+   "step": 105,
+   "loss": 0.0011
+  },
+  {
+   "step": 110,
+   "loss": 0.0041
+  },
+  {
+   "step": 115,
+   "loss": 0.0013
+  },
+  {
+   "step": 120,
+   "loss": 0.0027
+  },
+  {
+   "step": 125,
+   "loss": 0.002
+  },
+  {
+   "step": 130,
+   "loss": 0.004
+  }
+ ]
+}
