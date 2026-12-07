@@ -62,7 +62,7 @@ def fetch_converter(dest: Path | None = None) -> Path:
 
 
 def fetch_binaries() -> dict:
-    """Linux/Colab: download the prebuilt CPU build of the pinned tag (no compile)."""
+    """Linux/Colab: download the prebuilt build of the pinned tag (CUDA build on a GPU box, else CPU; no compile)."""
     if platform.system() != "Linux":
         raise RuntimeError("on macOS: `brew install llama.cpp` (ships llama-quantize and llama-server)")
     dest = ROOT / ".llama-bin"
@@ -98,24 +98,65 @@ def quantize(binary: str, src_gguf: Path, qtype: str) -> Path:
     return out
 
 
+def _cuda_lib_dirs() -> list[str]:
+    """Where the CUDA runtime / cuBLAS live on a Colab-like box. The prebuilt CUDA llama.cpp needs them at load
+    time; without them its CUDA backend fails to load and llama-server silently serves on the CPU."""
+    dirs = [d for d in ("/usr/local/cuda/lib64", "/usr/local/cuda/targets/x86_64-linux/lib",
+                        "/usr/lib64-nvidia", "/usr/local/nvidia/lib64") if os.path.isdir(d)]
+    try:
+        import nvidia      # pip wheels that come with torch: nvidia-cublas-cu12, nvidia-cuda-runtime-cu12, …
+        for base in nvidia.__path__:
+            dirs += [str(p) for p in sorted(Path(base).glob("*/lib")) if p.is_dir()]
+    except ImportError:
+        pass
+    return dirs
+
+
+def server_env(binary: str) -> dict:
+    env = dict(os.environ)
+    dirs = [str(Path(binary).resolve().parent)] + _cuda_lib_dirs()
+    if env.get("LD_LIBRARY_PATH"):
+        dirs.append(env["LD_LIBRARY_PATH"])
+    env["LD_LIBRARY_PATH"] = os.pathsep.join(dirs)
+    return env
+
+
+def list_devices(binary: str) -> str:
+    """What llama-server can see (CUDA0 … / Metal / nothing = CPU only)."""
+    try:
+        r = subprocess.run([binary, "--list-devices"], env=server_env(binary), capture_output=True, text=True,
+                           timeout=120)
+        return (r.stdout + r.stderr).strip()
+    except Exception as e:     # an old build without --list-devices, a timeout, …
+        return f"(--list-devices failed: {e})"
+
+
 class Server:
     """Context manager: start llama-server on a GGUF, wait until healthy, stop on exit."""
 
     def __init__(self, binary: str, gguf: Path, port: int = 8090, ctx: int = 32768, gpu_layers: int | None = None):
-        # -np 4 slots share -c: 32768 / 4 = 8192 tokens per slot, enough for a 6-step episode
-        self.cmd = [binary, "-m", str(gguf), "--port", str(port), "--jinja", "-c", str(ctx), "-np", "4",
-                    "--log-disable"]
+        # -np 4 slots share -c: 32768 / 4 = 8192 tokens per slot, enough for a 6-step episode.
+        # No --log-disable: the log goes to out/llama-server.log and says whether the layers went to the GPU.
+        self.cmd = [binary, "-m", str(gguf), "--port", str(port), "--jinja", "-c", str(ctx), "-np", "4"]
         if gpu_layers is not None:
             self.cmd += ["-ngl", str(gpu_layers)]
+        self.env = server_env(binary)
         self.url = f"http://127.0.0.1:{port}"
+        self.log_path = ROOT / "out" / "llama-server.log"
+
+    def offload_info(self) -> str:
+        """The loader's 'offloaded N/M layers to GPU' line(s), if any."""
+        txt = self.log_path.read_bytes().decode(errors="replace")
+        lines = [ln.strip() for ln in txt.splitlines() if "offload" in ln.lower() or "using device" in ln.lower()]
+        return "\n".join(lines[-4:]) or "(no offload line in the log: serving on the CPU)"
 
     def __enter__(self):
         # stderr goes to a file, not a pipe: an undrained pipe fills up and freezes the server mid-run
-        self.log = open(ROOT / "out" / "llama-server.log", "wb")
-        self.proc = subprocess.Popen(self.cmd, stdout=subprocess.DEVNULL, stderr=self.log)
+        self.log = open(self.log_path, "wb")
+        self.proc = subprocess.Popen(self.cmd, stdout=subprocess.DEVNULL, stderr=self.log, env=self.env)
         for _ in range(240):
             if self.proc.poll() is not None:
-                tail = (ROOT / "out" / "llama-server.log").read_bytes().decode(errors="replace")[-800:]
+                tail = self.log_path.read_bytes().decode(errors="replace")[-800:]
                 raise RuntimeError("llama-server exited: " + tail)
             try:
                 with urllib.request.urlopen(self.url + "/health", timeout=2) as r:

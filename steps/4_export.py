@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import platform
+import shutil
 
 from _common import ROOT, banner
 
@@ -62,10 +63,21 @@ else:
     dev = [t for t in data.load_tasks() if t["split"] == "dev" and t["contract"] == a.contract][: a.limit or None]
     before = json.loads((ROOT / "results" / f"adapted-{a.contract}-zero.json").read_text())
 rows = [before | {"name": "adapted (HF, trước export)"}]
-gpu = 99 if platform.system() == "Darwin" or os.environ.get("N21_GPU_LAYERS") else 0
+# GPU by default wherever there is one (Mac Metal, or an NVIDIA GPU such as the Colab T4); N21_GPU_LAYERS overrides
+# (N21_GPU_LAYERS=0 forces the CPU).
+if os.environ.get("N21_GPU_LAYERS") is not None:
+    gpu = int(os.environ["N21_GPU_LAYERS"])
+else:
+    gpu = 99 if platform.system() == "Darwin" or shutil.which("nvidia-smi") else 0
+devices = export.list_devices(tools["server"]) if gpu else "(gpu_layers=0: CPU)"
+banner(f"llama-server devices · -ngl {gpu}")
+print(devices)
+if gpu and platform.system() == "Linux" and "CUDA" not in devices:
+    print("CẢNH BÁO: llama-server không thấy GPU CUDA → sẽ serve trên CPU (rất chậm). Xem out/llama-server.log.")
 for f in files:
     banner(f"serve {f.name}")
-    with export.Server(tools["server"], f, port=a.port, gpu_layers=int(os.environ.get("N21_GPU_LAYERS", gpu))) as srv:
+    with export.Server(tools["server"], f, port=a.port, gpu_layers=gpu) as srv:
+        print(srv.offload_info(), flush=True)
         be = ServerBackend(srv.url, label=f.name)
         r = (custom.evaluate(be, bench, dev, mode="zero", k=a.k, max_new_tokens=a.max_new, label="live") if a.bench
              else evaluate.run(be, dev, a.contract, mode="zero", k=a.k, label="live"))
@@ -85,6 +97,7 @@ ids_ok = all(r["task_ids"] == rows[0]["task_ids"] for r in rows[1:])
 out = {"files": [{"file": r["name"], "size_mb": r.get("size_mb"), "pass_k": r["pass_k"], "pass1": r["pass1"],
                   "format": r["format"]} for r in rows],
        "template_in_gguf": bool(tpl), "same_task_ids": bool(ids_ok), "template_kwargs_sent": not a.no_template_kwargs,
+       "gpu_layers": gpu, "gpu_visible": "CUDA" in devices or "Metal" in devices,
        "track": "free" if a.bench else "logix", "bench": a.bench}
 (ROOT / "results" / "export.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 print("\n" + evaluate.table(rows))
